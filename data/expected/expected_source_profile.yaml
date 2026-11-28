@@ -1,0 +1,45 @@
+# Expected profile of the source datasets (the "answer key").
+# Validations and negative tests compare their findings against these values,
+# so any change to data/source/*.csv must be reflected here.
+
+customers:
+  file: customers.csv
+  total_rows: 26
+  distinct_primary_keys: 25
+  known_defects:
+    duplicate_primary_keys: [C1012]
+    null_mandatory_fields:
+      first_name: [C1015]
+    null_optional_fields:
+      email: [C1005]
+      phone: [C1008]
+      customer_segment: [C1006]
+    untrimmed_whitespace: [C1003, C1009]
+    inconsistent_name_case: [C1002, C1004, C1009]
+    non_iso_dates:
+      signup_date: [C1003, C1006, C1011, C1017]
+    under_age_at_signup: [C1023]
+
+orders:
+  file: orders.csv
+  total_rows: 41
+  distinct_primary_keys: 40
+  known_defects:
+    duplicate_primary_keys: [O50030]
+    null_mandatory_fields:
+      unit_price: [O50012]
+    invalid_quantity:
+      zero: [O50018]
+      negative: [O50023]
+    orphan_customer_ids: [O50027]
+    invalid_discount_pct: [O50038]
+    untrimmed_whitespace: [O50007]
+    non_iso_dates:
+      order_date: [O50035]
+
+orders_incremental:
+  file: orders_incremental.csv
+  total_rows: 7
+  updated_order_ids: [O50003, O50010]
+  new_order_ids: [O50041, O50042, O50043, O50044, O50045]
+  distinct_orders_after_merge: 45

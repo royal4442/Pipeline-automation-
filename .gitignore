@@ -1,0 +1,26 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Generated artifacts (keep folders via .gitkeep)
+reports/*
+!reports/.gitkeep
+logs/*
+!logs/.gitkeep
+allure-results/
+allure-report/
+
+# Local databases generated from source files
+data/source/*.db
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

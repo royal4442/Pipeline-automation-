@@ -1,0 +1,19 @@
+# Data processing
+pandas>=2.2
+numpy>=2.0
+
+# Connectivity
+snowflake-connector-python[pandas]>=3.12
+SQLAlchemy>=2.0
+
+# Configuration
+PyYAML>=6.0
+python-dotenv>=1.0
+
+# Testing and reporting
+pytest>=8.0
+pytest-html>=4.1
+allure-pytest>=2.13
+
+# Code quality
+flake8>=7.0

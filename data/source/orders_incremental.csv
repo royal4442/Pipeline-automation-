@@ -1,0 +1,8 @@
+order_id,customer_id,order_date,product_id,product_name,category,quantity,unit_price,discount_pct,payment_method,order_status,shipping_city,updated_at
+O50003,C1003,2024-01-04,P113,boAt Airdopes 141,Electronics,3,1299.00,0,UPI,DELIVERED,Delhi,2024-03-04 10:00:00
+O50010,C1010,2024-01-11,P114,Titan Analog Watch,Accessories,1,6495.00,0,UPI,DELIVERED,Pune,2024-03-04 10:05:00
+O50041,C1005,2024-03-03,P112,Atomic Habits (Hardcover),Books,1,699.00,0,UPI,PENDING,Jaipur,2024-03-03 11:20:00
+O50042,C1008,2024-03-03,P101,Apple iPhone 15,Electronics,1,79900.00,7,Credit Card,PENDING,Bengaluru,2024-03-03 14:45:00
+O50043,C1011,2024-03-04,P109,Prestige Pressure Cooker,Home & Kitchen,1,2450.00,0,COD,PENDING,Indore,2024-03-04 09:10:00
+O50044,C1019,2024-03-04,P103,Sony WH-1000XM5 Headphones,Electronics,1,29990.00,10,Debit Card,PENDING,Amritsar,2024-03-04 16:30:00
+O50045,C1023,2024-03-04,P108,Allen Solly Formal Shirt,Apparel,2,1899.00,5,UPI,PENDING,Shimla,2024-03-04 18:55:00

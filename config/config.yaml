@@ -1,0 +1,84 @@
+# Central, non-secret framework configuration.
+# Secrets (passwords, accounts) live only in environment variables / .env.
+
+project:
+  name: data-pipeline-automation
+  environment: dev  # overridden at runtime by the APP_ENV environment variable
+
+paths:
+  source_dir: data/source
+  expected_dir: data/expected
+  sql_dir: sql
+  reports_dir: reports
+  logs_dir: logs
+
+logging:
+  level: INFO
+  file_name: pipeline_execution.log
+
+snowflake:
+  database: ECOM_DQ_DB
+  warehouse: ECOM_DQ_WH
+  role: ECOM_DQ_ROLE
+  schemas:
+    raw: RAW
+    staging: STAGING
+    transformed: TRANSFORMED
+
+# One entry per source dataset. Adding a new table to the framework
+# should only require a new block here plus its source file.
+sources:
+  customers:
+    type: csv
+    file: customers.csv
+    primary_key: customer_id
+    mandatory_columns: [customer_id, first_name, last_name, signup_date]
+    columns:
+      customer_id: string
+      first_name: string
+      last_name: string
+      email: string
+      phone: string
+      gender: string
+      date_of_birth: date
+      city: string
+      state: string
+      country: string
+      signup_date: date
+      customer_segment: string
+      is_active: string
+      updated_at: timestamp
+
+  orders:
+    type: csv
+    file: orders.csv
+    incremental_file: orders_incremental.csv
+    primary_key: order_id
+    watermark_column: updated_at
+    mandatory_columns: [order_id, customer_id, order_date, product_id, quantity, unit_price]
+    columns:
+      order_id: string
+      customer_id: string
+      order_date: date
+      product_id: string
+      product_name: string
+      category: string
+      quantity: integer
+      unit_price: decimal
+      discount_pct: decimal
+      payment_method: string
+      order_status: string
+      shipping_city: string
+      updated_at: timestamp
+
+business_rules:
+  tax_rate: 0.18
+  max_discount_pct: 50
+  min_customer_age: 18
+  default_customer_segment: Standard
+  accepted_date_formats: ["%Y-%m-%d", "%d/%m/%Y"]
+  valid_order_statuses: [PENDING, SHIPPED, DELIVERED, CANCELLED, RETURNED]
+  order_value_categories:
+    - {name: Low, min: 0, max: 9999.99}
+    - {name: Medium, min: 10000, max: 49999.99}
+    - {name: High, min: 50000, max: null}
